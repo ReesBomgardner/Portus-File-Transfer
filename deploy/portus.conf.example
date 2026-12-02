@@ -1,0 +1,14 @@
+# The server's configuration inside the container (paths are the container's).
+# Copy to deploy/config/portus.conf and edit. Check it with:
+#   docker compose -f deploy/compose.yaml run --rm portus-server --config=/config/portus.conf --check-config
+
+listen          0.0.0.0:3443        # inside the container; compose.yaml decides who can reach it
+key             server.p12          # relative to this file: /config/server.p12
+passphrase-file /run/secrets/passphrase
+authorized-keys authorized_keys
+health-key      health.p12          # authorize it in authorized_keys; grant it nothing
+audit-log       /state/audit.log
+audit-anchor    /state/anchors      # copy this file off the machine on a schedule
+
+share    files  /data/files
+grant    *      files  ro
