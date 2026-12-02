@@ -1,0 +1,79 @@
+date	2026-12-01T21:10:26
+windows	Microsoft Windows 11 Home 10.0.26300.0
+adapters	Wi-Fi 216 Mbps; vEthernet (WSL (Hyper-V firewall)) 10 Gbps; vEthernet (FSE HostVnic) 10 Gbps
+ssh	OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2
+rsync (WSL)	rsync  version 3.5.2  protocol version 33
+rsync (Mac)	rsync  version 3.5.2  protocol version 33
+mac	27.2.1 Apple M3
+portus	C:\Users\reesb\Portus-src\build\package\Portus-1.0.0-preview-windows-x64\tools\bin\portus.cmd
+test	run	seconds
+portus  download big	warm-up	57.92
+portus  download many (1 conn)	warm-up	48.77
+portus  download many (4 conn)	warm-up	46.66
+scp     download big	warm-up	62.01
+scp     download many	warm-up	58.75
+rsync   download big	warm-up	63.29
+rsync   download many	warm-up	55.68
+portus  upload big	warm-up	57.17
+portus  upload many (1 conn)	warm-up	71.50
+portus  upload many (4 conn)	warm-up	19.77
+scp     upload big	warm-up	58.83
+scp     upload many	warm-up	54.83
+rsync   upload big	warm-up	19.65
+rsync   upload many	warm-up	16.82
+portus  download big	1	53.52
+portus  download many (1 conn)	1	41.30
+portus  download many (4 conn)	1	39.81
+scp     download big	1	51.27
+scp     download many	1	46.84
+rsync   download big	1	57.16
+rsync   download many	1	50.40
+portus  upload big	1	59.38
+portus  upload many (1 conn)	1	44.95
+portus  upload many (4 conn)	1	31.10
+scp     upload big	1	57.47
+scp     upload many	1	85.20
+rsync   upload big	1	36.58
+rsync   upload many	1	11.71
+portus  download big	2	71.42
+portus  download many (1 conn)	2	53.69
+portus  download many (4 conn)	2	48.09
+scp     download big	2	66.12
+scp     download many	2	69.63
+rsync   download big	2	87.70
+rsync   download many	2	53.99
+portus  upload big	2	34.98
+portus  upload many (1 conn)	2	293.41
+portus  upload many (4 conn)	2	200.50
+scp     upload big	2	289.72
+scp     upload many	2	69.24
+rsync   upload big	2	21.92
+rsync   upload many	2	18.17
+portus  download big	3	46.75
+portus  download many (1 conn)	3	44.43
+portus  download many (4 conn)	3	40.87
+scp     download big	3	54.04
+scp     download many	3	53.83
+rsync   download big	3	77.16
+rsync   download many	3	62.17
+portus  upload big	3	89.37
+portus  upload many (1 conn)	3	100.22
+portus  upload many (4 conn)	3	24.14
+scp     upload big	3	51.35
+scp     upload many	3	73.34
+rsync   upload big	3	20.41
+rsync   upload many	3	16.34
+median	portus  download big	53.52
+median	portus  download many (1 conn)	44.43
+median	portus  download many (4 conn)	40.87
+median	scp     download big	54.04
+median	scp     download many	53.83
+median	rsync   download big	77.16
+median	rsync   download many	53.99
+median	portus  upload big	59.38
+median	portus  upload many (1 conn)	100.22
+median	portus  upload many (4 conn)	31.10
+median	scp     upload big	57.47
+median	scp     upload many	73.34
+median	rsync   upload big	21.92
+median	rsync   upload many	16.34

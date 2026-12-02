@@ -1,0 +1,31 @@
+name: Report a problem
+description: Something didn't work, or worked in a way you didn't expect.
+body:
+  - type: markdown
+    attributes:
+      value: Never paste a key file (.p12, .pem), a passphrase, or a private key. A fingerprint is fine.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead. Copy any message exactly.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The file you downloaded, e.g. Portus-1.0.0-windows-x64.zip
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Computer
+      options:
+        - Mac
+        - Windows
+        - Linux
+        - Docker
+    validations:
+      required: true
