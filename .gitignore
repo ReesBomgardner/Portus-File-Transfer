@@ -1,0 +1,32 @@
+build/
+out/
+_evidence-archive/
+lib/
+.idea/
+*.iml
+*.class
+
+# Keys, secrets and server state: never commit
+*.p12
+*.pem
+*.key
+passphrase*
+*.passphrase
+pass.txt
+*.jfr
+authorized_keys
+known_servers
+portus.conf
+audit.log
+anchors.txt
+data/
+server_files/
+*.pcap
+!docs/tls-capture.pcap
+.DS_Store
+
+# The compose layout's server files: keys, the passphrase, the audit log, the shares
+deploy/config/
+deploy/secrets/
+deploy/state/
+deploy/data/

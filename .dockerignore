@@ -1,0 +1,4 @@
+# Only the server's sources go into the build. Everything else stays out, keys above all.
+*
+!protocol/src/**
+!server/src/**
