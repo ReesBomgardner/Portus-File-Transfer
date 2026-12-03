@@ -132,8 +132,12 @@ public final class WorkbenchTextTest {
         SwingUtilities.invokeAndWait(() -> titles.addAll(theAppsNameIsShownOnce()));
         boolean once = titles.isEmpty();
         System.out.printf("  %-52s %s%n", "theAppsNameIsShownOnce", once ? "pass" : "FAIL  " + titles);
-        int failed = (ok ? 0 : 1) + (once ? 0 : 1);
-        System.out.printf("%n%d passed, %d failed, 0 skipped%n", 2 - failed, failed);
+        List<String> cut = new ArrayList<>();
+        SwingUtilities.invokeAndWait(() -> cut.addAll(settingsFitTheSmallestWindow()));
+        boolean fits = cut.isEmpty();
+        System.out.printf("  %-52s %s%n", "settingsFitTheSmallestWindow", fits ? "pass" : "FAIL  cut off or hidden: " + cut);
+        int failed = (ok ? 0 : 1) + (once ? 0 : 1) + (fits ? 0 : 1);
+        System.out.printf("%n%d passed, %d failed, 0 skipped%n", 3 - failed, failed);
         System.exit(failed == 0 ? 0 : 1);
     }
 
@@ -154,6 +158,72 @@ public final class WorkbenchTextTest {
         other.setSharingStatus("", null);
         if (other.isVisible()) problems.add("Windows and Linux: the bar stays after sharing is turned off");
         return problems;
+    }
+
+    /**
+     * At the Settings window's smallest size, every label, button and choice in both tabs is
+     * shown whole. A row too narrow for its controls wraps the extra ones out of sight, so one
+     * choice simply disappears ("Only this computer" did).
+     */
+    private static List<String> settingsFitTheSmallestWindow() {
+        List<String> problems = new ArrayList<>();
+        try {
+            java.nio.file.Path root = java.nio.file.Files.createTempDirectory("portus-fit");
+            var settings = portus.workbench.model.SharingSettings.load(root.resolve("sharing"),
+                    java.nio.file.Files.createDirectories(root.resolve("files")));
+            var panel = new portus.workbench.ui.SettingsPanel(new portus.workbench.ui.SettingsWindow.Sharing() {
+                public portus.workbench.model.SharingSettings settings() { return settings; }
+                public boolean on() { return false; }
+                public void turn(boolean on) { }
+                public void reach(boolean homeNetwork) { }
+                public String edit(portus.workbench.ui.SettingsWindow.Edit edit) { return null; }
+                public String address() { return null; }
+                public String serverFingerprint() { return null; }
+                public java.util.Set<String> connected() { return java.util.Set.of(); }
+                public void replaceServerKey() { }
+            }, new portus.workbench.ui.SettingsWindow.Keys() {
+                public java.nio.file.Path file() { return null; }
+                public String line() { return null; }
+                public void make() { }
+                public void choose() { }
+            });
+            panel.refresh();
+            javax.swing.JTabbedPane tabs = (javax.swing.JTabbedPane) panel.getComponent(0);
+            // The window's minimum size, less a generous allowance for its frame and title bar.
+            panel.setSize(600 - 20, 480 - 60);
+            for (int tab = 0; tab < tabs.getTabCount(); tab++) {
+                tabs.setSelectedIndex(tab);
+                layOut(panel); // validate() needs a window on screen; this needs none
+                whole((Container) tabs.getComponentAt(tab), tabs.getTitleAt(tab), problems);
+            }
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+        return problems;
+    }
+
+    private static void layOut(Container container) {
+        container.doLayout();
+        for (Component child : container.getComponents()) {
+            if (child instanceof Container inner) layOut(inner);
+        }
+    }
+
+    private static void whole(Container container, String where, List<String> problems) {
+        for (Component child : container.getComponents()) {
+            if (!child.isVisible()) continue;
+            String text = child instanceof AbstractButton b ? b.getText() : child instanceof JLabel l ? l.getText() : null;
+            if (text != null && !text.isBlank()) {
+                java.awt.Dimension wanted = child.getPreferredSize();
+                boolean inside = child.getX() >= 0 && child.getY() >= 0
+                        && child.getX() + child.getWidth() <= container.getWidth()
+                        && child.getY() + child.getHeight() <= container.getHeight();
+                if (child.getWidth() < wanted.width || child.getHeight() < wanted.height || !inside) {
+                    problems.add(where + ": \"" + text + "\"");
+                }
+            }
+            if (child instanceof Container inner && !(child instanceof JTable)) whole(inner, where, problems);
+        }
     }
 
     private static List<String> texts(Container container) {

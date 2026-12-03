@@ -92,6 +92,12 @@ public final class SettingsPanel extends JPanel {
         c.weightx = 0;
         c.fill = GridBagConstraints.NONE;
         row(top, 1, "Reachable by", radios(), null);
+        // The name goes beside the first choice, not between the two.
+        Component reachName = top.getComponent(top.getComponentCount() - 2);
+        GridBagConstraints atFirst = ((GridBagLayout) top.getLayout()).getConstraints(reachName);
+        atFirst.anchor = GridBagConstraints.FIRST_LINE_START;
+        atFirst.insets = new Insets(Math.max(0, (home.getPreferredSize().height - reachName.getPreferredSize().height) / 2), 0, 6, 10);
+        ((GridBagLayout) top.getLayout()).setConstraints(reachName, atFirst);
         row(top, 2, "Address", address, copy(address));
         JButton replace = new JButton("Replace…");
         replace.addActionListener(e -> sharing.replaceServerKey());
@@ -123,9 +129,13 @@ public final class SettingsPanel extends JPanel {
     }
 
     private JComponent radios() {
-        JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        // One under the other: side by side, a narrow window hid the second.
+        JPanel p = new JPanel();
+        p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
+        home.setAlignmentX(LEFT_ALIGNMENT);
+        local.setAlignmentX(LEFT_ALIGNMENT);
         p.add(home);
-        p.add(Box.createHorizontalStrut(14));
+        p.add(Box.createVerticalStrut(4));
         p.add(local);
         return p;
     }
@@ -137,11 +147,13 @@ public final class SettingsPanel extends JPanel {
         c.insets = new Insets(0, 0, 6, 10);
         panel.add(label(name, WorkbenchTheme.TEXT_SECONDARY), c);
         c.gridx = 1;
+        c.gridwidth = action == null ? 2 : 1; // a row without a button also has the buttons' column
         c.weightx = 1;
         c.fill = GridBagConstraints.HORIZONTAL;
         panel.add(value, c);
         if (action != null) {
             c.gridx = 2;
+            c.gridwidth = 1;
             c.weightx = 0;
             c.fill = GridBagConstraints.NONE;
             c.insets = new Insets(0, 0, 6, 0);
@@ -272,6 +284,7 @@ public final class SettingsPanel extends JPanel {
         GridBagConstraints c = new GridBagConstraints();
         c.gridx = 1;
         c.gridy = 2;
+        c.gridwidth = 2; // the Copy button's column too, or wider fonts cut the hint
         c.anchor = GridBagConstraints.WEST;
         c.insets = new Insets(0, 0, 14, 0);
         grid.add(label("On the other computer: Settings, Sharing, Add Device.", WorkbenchTheme.TEXT_SECONDARY), c);
