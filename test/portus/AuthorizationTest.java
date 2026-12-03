@@ -48,7 +48,7 @@ import static portus.TestRun.expect;
  */
 public final class AuthorizationTest {
     private static final FileServer.Limits FAST = new FileServer.Limits(
-            600, 600, 2, 600, 1, 120_000, 8, 64L * 1024 * 1024, 255, 60 * 60_000L, 2_000, 32, 64, 200, 0);
+            600, 600, 30, 600, 1, 120_000, 8, 64L * 1024 * 1024, 255, 60 * 60_000L, 2_000, 32, 64, 200, 0);
     private static final int S = 100_000;
 
     private Path root, local, authorizedKeys, auditFile;
