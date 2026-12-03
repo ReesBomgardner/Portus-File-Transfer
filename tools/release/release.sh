@@ -2,8 +2,8 @@
 # Builds a release from what `make` built: packages it twice and compares, then writes SHA256SUMS
 # and an SBOM. Run by `make release LABEL=` (or LABEL=rc1 for a trial).
 #
-#   VERSION              1.0.0
-#   LABEL                rc1, or empty for 1.0.0 itself                         (required)
+#   VERSION              1.0.1
+#   LABEL                rc1, or empty for the release itself                   (required)
 #   SOURCE_DATE_EPOCH    the time stamped into every file; default: the date of the newest
 #                        CHANGELOG.md heading, 00:00 UTC, so the same sources give the same time
 #   SBOM                 no, to skip the SBOM (it needs Docker for syft)
@@ -18,7 +18,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 ROOT="$(pwd)"
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.0.1}"
 [ "${LABEL+set}" = set ] || { echo "set LABEL (rc1, or LABEL= for the release itself)" >&2; exit 2; }
 SUFFIX="${LABEL:+-$LABEL}"
 REL="$ROOT/build/release/$VERSION$SUFFIX"

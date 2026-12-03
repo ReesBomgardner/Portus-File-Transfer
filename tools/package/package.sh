@@ -19,9 +19,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 ROOT="$(pwd)"
-# macOS refuses an app version whose first number is 0, so builds before the release are 1.0.0
+# macOS refuses an app version whose first number is 0, so builds before a release carry its version
 # with a label in their file names (LABEL=preview); the release is built with LABEL= (empty).
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.0.1}"
 LABEL="${LABEL-preview}"
 SUFFIX="${LABEL:+-$LABEL}"
 NAME="Portus"

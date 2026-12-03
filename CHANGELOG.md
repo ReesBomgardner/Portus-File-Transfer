@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-03)
+
+- Settings shows both "Reachable by" choices; "Only this computer" was hidden at the window's
+  usual size.
+- On Linux, the hint under This Device's Key is no longer cut off in the smallest window.
+
 ## 1.0.0 (2026-12-02)
 
 The first public release.

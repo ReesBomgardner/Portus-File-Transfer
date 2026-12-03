@@ -5,9 +5,9 @@
 # No installer: unzip anywhere and run (an .msi would need the WiX Toolset).
 # Each Java runtime is checked by running PackageSmoke with it before anything is packaged.
 #   powershell -ExecutionPolicy Bypass -File tools\windows\package.ps1
-# Builds before the release are 1.0.0 with a label in the file name, as on macOS (which refuses
+# Builds before a release carry its version with a label in the file name, as on macOS (which refuses
 # an app version starting with 0); the release is built with -Label ''.
-param([string]$Version = '1.0.0', [string]$Label = 'preview')
+param([string]$Version = '1.0.1', [string]$Label = 'preview')
 . "$PSScriptRoot\common.ps1"
 
 $Jar = Find-JdkTool 'jar'

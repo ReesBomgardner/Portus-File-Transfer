@@ -33,7 +33,7 @@ TESTS := $(shell find test -name '*.java' 2>/dev/null)
 # (:= ignores any inherited environment variables; the command line still wins.)
 HOST := 127.0.0.1
 PORT := 3443
-VERSION := 1.0.0
+VERSION := 1.0.1
 LABEL := preview
 
 FLATLAF_VERSION := 3.5.4
